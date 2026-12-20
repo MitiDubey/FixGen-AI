@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     confidence_threshold: int = 85
     clip_threshold: float = 0.72
     enable_clip: bool = False
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,https://fixgen-ai.vercel.app"
     max_image_bytes: int = 5 * 1024 * 1024
     max_pdf_bytes: int = 15 * 1024 * 1024
     max_files_per_request: int = 6

@@ -46,6 +46,11 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 30000) {
       }
       throw createAbortError(`Request timed out after ${Math.round(timeoutMs / 1000)}s.`, false);
     }
+    if (err instanceof TypeError || /failed to fetch|networkerror/i.test(err?.message || '')) {
+      throw new Error(
+        `Cannot reach FixGen API at ${API_BASE}. Ensure the backend server is running and VITE_API_BASE_URL is configured.`
+      );
+    }
     throw err;
   } finally {
     clearTimeout(timerId);

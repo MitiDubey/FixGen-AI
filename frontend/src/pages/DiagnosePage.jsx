@@ -66,6 +66,7 @@ export default function DiagnosePage() {
 
   const [manuals, setManuals] = useState([]);
   const [manualsLoading, setManualsLoading] = useState(false);
+  const [manualsLoadFailed, setManualsLoadFailed] = useState(false);
   const [selectedType, setSelectedType] = useState('pillar_drill');
   const [selectedManualId, setSelectedManualId] = useState('');
   const [customBrand, setCustomBrand] = useState('');
@@ -104,9 +105,11 @@ export default function DiagnosePage() {
     if (mode !== 'select' || manuals.length > 0) return;
     let cancelled = false;
     setManualsLoading(true);
+    setManualsLoadFailed(false);
     fetchManuals()
       .then((data) => {
         if (cancelled) return;
+        setManualsLoadFailed(false);
         const list = data.manuals || [];
         setManuals(list);
         if (list.length > 0) {
@@ -120,6 +123,7 @@ export default function DiagnosePage() {
       })
       .catch((err) => {
         if (!cancelled) {
+          setManualsLoadFailed(true);
           setSelectedManualId(OTHER_MODEL_VALUE);
           setError(err.message);
         }
@@ -658,7 +662,7 @@ export default function DiagnosePage() {
                 <p className="muted">Loading indexed manuals...</p>
               ) : (
                 <>
-                  {manuals.length === 0 && (
+                  {manuals.length === 0 && !manualsLoadFailed && (
                     <div className="alert alert-amber">
                       No indexed manuals found yet. Choose <strong>Other</strong> below for generic guidance, upload a PDF in the Manuals tab, or switch to Lens &amp; Files.
                     </div>
