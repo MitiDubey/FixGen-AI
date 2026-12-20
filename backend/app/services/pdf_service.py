@@ -1,3 +1,4 @@
+import gc
 import hashlib
 import uuid
 import fitz  # PyMuPDF
@@ -47,13 +48,15 @@ def extract_pdf_chunks(
     return ids, documents, metadatas
 
 
-def _add_in_batches(collection, ids: list[str], docs: list[str], metas: list[dict], batch_size: int = 100) -> None:
+def _add_in_batches(collection, ids: list[str], docs: list[str], metas: list[dict], batch_size: int = 8) -> None:
+    # Keep batch size small so ONNX embeddings stay well within 512 MB free-tier RAM.
     for i in range(0, len(docs), batch_size):
         collection.add(
             ids=ids[i : i + batch_size],
             documents=docs[i : i + batch_size],
             metadatas=metas[i : i + batch_size],
         )
+        gc.collect()
 
 
 def index_oem_manual(
