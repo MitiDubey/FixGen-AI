@@ -5,9 +5,9 @@
 Instead of training a custom VLM from scratch, FixGen AI uses a fast, grounded 2-stage pipeline:
 
 1. **Stage A — Visual Identification & OCR (`vision_service.py`)**
-   - Client resizes uploaded photo to max `1024px` JPEG (`frontend/src/utils/imageResize.js`).
-   - Gemini Vision returns strict JSON: `machine_type`, `detected_brand`, `brand_status`, `detected_model`, `nameplate_ocr_text`, `visual_generation_guess`, `visual_clues`, `closest_architecture_family`, `confidence`, and `missing_evidence`.
-   - Optional `clip_service.py` compares the image against `clip_refs` in ChromaDB using `clip-ViT-B-32`.
+   - Client compresses uploaded images to max `1024px` WebP (`quality=0.80`, with JPEG fallback) via `frontend/src/utils/imageResize.js`, and inspects/indexes PDF bills or manuals (`pdf_service.py`).
+   - `identify_from_sources()` sends machine photos, scanned pages, and extracted bill/manual text snippets in a single Gemini call returning strict JSON: `machine_type`, `detected_brand`, `brand_status`, `detected_model`, `purchase_year`, `nameplate_ocr_text`, `visual_generation_guess`, `visual_clues`, `closest_architecture_family`, `confidence`, and `missing_evidence`.
+   - Optional `clip_service.py` compares the image against `clip_refs` in ChromaDB using `clip-ViT-B-32` when `ENABLE_CLIP=true`.
 
 2. **Stage B — Gating & Dual-Query RAG (`rag_service.py`)**
    - **Gate 1 (Unknown / Local Manufacturer):** Triggered when `brand_status` is `unknown_or_local` or `unreadable`, or the brand is not in `KNOWN_OEMS`. Returns `status: "unknown_manufacturer"` with a `session_id` and requested fields/uploads.
@@ -47,8 +47,8 @@ When a machine comes from a regional or unbranded workshop:
 | Method | Endpoint | Purpose |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Service status, DB stats, and CLIP availability |
-| `POST` | `/api/identify-and-diagnose` | Upload initial image + question; returns diagnosis or gate response |
-| `POST` | `/api/clarify` | Resolve a low-confidence gate with the user's chosen generation |
+| `POST` | `/api/identify-and-diagnose` | Upload multi-source files (photos, bills, PDFs) + question; returns cited diagnosis, follow-up suggestions, or gate response |
+| `POST` | `/api/clarify` | Query or continue chat using confirmed machine metadata, OEM library, or session PDFs (`history` + TTL cached) |
 | `POST` | `/api/submit-local-machine` | Submit unlisted OEM details, motor plate, bill, and/or manual |
 | `GET` | `/api/local/pending` | List pending unlisted machine submissions |
 | `GET` | `/api/manuals` | List all indexed manuals in SQLite |
