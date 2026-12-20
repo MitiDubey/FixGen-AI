@@ -24,7 +24,9 @@ export default function HomePage({ onStart }) {
 
       <section className="grid-3">
         <div className="card stack">
-          <ScanLine size={22} color="#38bdf8" />
+          <span className="feature-icon">
+            <ScanLine size={20} color="#38bdf8" />
+          </span>
           <h3>Vision + OCR + CLIP</h3>
           <p className="muted">
             Identifies machine type, generation hardware clues, and nameplate specs before querying
@@ -32,7 +34,9 @@ export default function HomePage({ onStart }) {
           </p>
         </div>
         <div className="card stack">
-          <ShieldAlert size={22} color="#ef4444" />
+          <span className="feature-icon red">
+            <ShieldAlert size={20} color="#ef4444" />
+          </span>
           <h3>Dual-Query Conflict Alerts</h3>
           <p className="muted">
             Checks the target generation manual alongside adjacent generations to catch differing
@@ -40,7 +44,9 @@ export default function HomePage({ onStart }) {
           </p>
         </div>
         <div className="card stack">
-          <Database size={22} color="#f59e0b" />
+          <span className="feature-icon amber">
+            <Database size={20} color="#f59e0b" />
+          </span>
           <h3>Local OEM Fallback</h3>
           <p className="muted">
             Detects unlisted regional machines, collects motor plate/bill/manual evidence, and falls

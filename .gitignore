@@ -17,8 +17,7 @@ frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Heavy raw dataset & runtime uploads
-dataset/
+# Runtime uploads & local database files
 backend/storage/uploads/manuals/*
 backend/storage/uploads/bills/*
 backend/storage/uploads/temp_sessions/*
@@ -28,6 +27,7 @@ backend/storage/fixgen.db-journal
 backend/storage/fixgen.db-wal
 backend/storage/fixgen.db-shm
 !**/.gitkeep
+
 
 # OS / IDE
 .DS_Store
