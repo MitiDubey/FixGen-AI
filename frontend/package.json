@@ -2,6 +2,20 @@
   "name": "fixgen-ai-frontend",
   "private": true,
   "version": "0.1.0",
+  "description": "Generation-aware industrial machinery repair intelligence workspace (Gemini Vision + Dual-Query RAG).",
+  "homepage": "https://fixgen-ai.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MitiDubey/FixGen-AI.git"
+  },
+  "keywords": [
+    "industrial-ai",
+    "gemini",
+    "rag",
+    "chromadb",
+    "fastapi",
+    "react"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",

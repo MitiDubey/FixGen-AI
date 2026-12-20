@@ -11,6 +11,7 @@
     <img src="https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-61DAFB?style=flat-square&logo=react&logoColor=000" alt="React + Vite" />
     <img src="https://img.shields.io/badge/Vector%20DB-ChromaDB-FF6F00?style=flat-square" alt="ChromaDB" />
     <img src="https://img.shields.io/badge/VLM-Gemini%20Vision%20%2B%20RAG-4285F4?style=flat-square&logo=google&logoColor=white" alt="Gemini" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
   </p>
 </div>
 
