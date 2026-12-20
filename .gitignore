@@ -17,12 +17,10 @@ frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Runtime uploads & local database files
+# Runtime uploads & transient SQLite journal files
 backend/storage/uploads/manuals/*
 backend/storage/uploads/bills/*
 backend/storage/uploads/temp_sessions/*
-backend/storage/chroma_db/*
-backend/storage/fixgen.db
 backend/storage/fixgen.db-journal
 backend/storage/fixgen.db-wal
 backend/storage/fixgen.db-shm
