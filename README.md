@@ -83,6 +83,9 @@ python scripts/index_clip_images.py
 
 ## Free-Tier Deployment
 
-- **Frontend (Vercel):** Set Root Directory to `frontend` and add `VITE_API_BASE_URL` pointing to your deployed backend.
-- **Backend (Hugging Face Spaces — Docker):** Point to `backend/Dockerfile` (exposes port `7860`). Add `GEMINI_API_KEY` as a Space secret.
+- **Frontend (Vercel):** Set Root Directory to `frontend` and add `VITE_API_BASE_URL` pointing to the deployed backend URL (for example, `https://fixgen-backend.example.com`). The included `vercel.json` serves the React SPA correctly.
+- **Backend (Hugging Face Spaces — Docker):** Set the Dockerfile path to `backend/Dockerfile` and add `GEMINI_API_KEY` as a Space secret. The container supports the platform `PORT` variable and listens on `7860` by default.
+- **Backend (Render):** Use the included `render.yaml` Blueprint, add `GEMINI_API_KEY`, and set `CORS_ORIGINS` to the exact frontend origin(s).
   - Set `ENABLE_CLIP=false` in `backend/.env` if deploying on a strict 512 MB RAM tier (e.g., Render Free) to rely purely on Gemini Vision + OCR + ChromaDB.
+
+When deploying separately, allow the frontend origin in `CORS_ORIGINS` and set `VITE_API_BASE_URL` before building the frontend. Do not commit `.env` files or API keys.
